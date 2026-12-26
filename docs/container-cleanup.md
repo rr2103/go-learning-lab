@@ -6,6 +6,14 @@ This guide explains how to stop the Go Learning Lab and reclaim disk space on a 
 
 ## 1. Stop the lab (keep data)
 
+The recommended helper is:
+
+```bash
+bash scripts/cleanup.sh
+```
+
+It stops this Compose project while preserving PostgreSQL and Redis volumes. To stop the Podman VM as well, use `bash scripts/cleanup.sh --stop-machine`. The helper never prunes global Podman resources.
+
 To stop the Go development container, PostgreSQL, Redis, and the Compose network while retaining named volumes:
 
 ```bash
@@ -31,6 +39,9 @@ podman compose start
 ```
 
 ## 2. Remove the lab and its database data (destructive)
+
+The guarded helper is `bash scripts/cleanup.sh --volumes`. It explains the data-loss risk and requires typing `DELETE` before removing this project's named volumes.
+
 
 If you want to reset the lab completely, remove the Compose containers, network, and named volumes:
 

@@ -15,7 +15,7 @@ A separate local Obsidian vault is the source of truth for the learner's persona
 - Mistakes, misconceptions, questions, and weak concepts.
 - Daily reviews and longer-term retention results.
 
-A repository-specific Claude Code skill, `go-learning-coach`, will guide sessions and maintain the vault's Markdown files. The skill must not assume a fixed absolute vault path; the path is configured locally and must not be committed to this public repository.
+A repository-specific Claude Code skill, `go-learning-coach`, guides learning and review workflows. A second repository-specific skill, `obsidian-vault-maintainer`, handles vault setup, structure, templates, navigation, dashboard consistency, and safe file operations. Both read the vault path from the local-only `GO_LEARNING_VAULT` environment variable. Setup is documented in [Set Up the Go Learning Obsidian Vault](obsidian-vault-setup.md). The absolute path and personal notes must never be committed to this public repository.
 
 ## Agreed design decisions
 
@@ -29,7 +29,7 @@ A repository-specific Claude Code skill, `go-learning-coach`, will guide session
 | Longer-term retention | Day 7 and Day 30 checks |
 | Tracking detail | Detailed explanations, implementation notes, mistakes, confidence, review evidence, and history |
 | Plugins | Obsidian core features only; no community plugins required |
-| Skill scope | Repository-specific Claude Code skill under `.claude/skills/go-learning-coach/` |
+| Skills | Repository-specific `go-learning-coach` for learning and `obsidian-vault-maintainer` for vault operations |
 
 ## Vault structure
 
@@ -250,7 +250,7 @@ Use core Obsidian Markdown features: links, headings, task lists, tags, and Prop
 
 ## Learning coach skill responsibilities
 
-The repository-specific skill must:
+The repository-specific `go-learning-coach` skill must:
 - Read this plan and the current repository roadmap before guiding the learner.
 - Resolve the local vault path from a local-only configuration or ask the learner to configure it. Never guess a path.
 - Verify that the target path is the intended Go Learning vault before writing.
@@ -276,9 +276,9 @@ Suggested conversational intents:
 
 ## Local configuration and privacy
 
-The vault is separate from the repository. Configure its path locally when setting up the skill. Do not commit a machine-specific absolute path, local configuration file containing that path, private notes, or generated progress records to GitHub.
+The vault is separate from the repository. Configure `GO_LEARNING_VAULT` locally as described in [Set Up the Go Learning Obsidian Vault](obsidian-vault-setup.md). Do not commit a machine-specific absolute path, local configuration file containing that path, private notes, or generated progress records to GitHub.
 
-The skill must clearly state when it cannot access the configured vault. It must not claim that a note was updated unless the file write succeeded and the result was verified.
+The `obsidian-vault-maintainer` skill owns vault initialisation, templates, structure, navigation, and integrity checks. The `go-learning-coach` skill owns learning state and review assessment. Both must clearly state when they cannot access the configured vault and must not claim a note was updated unless the write succeeded and the result was verified.
 
 ## Implementation sequence
 
@@ -286,8 +286,8 @@ The skill must clearly state when it cannot access the configured vault. It must
 2. Add the planning documents and roadmap links.
 3. Add and test the exercise, daily review, retention, daily log, and project templates.
 4. Create the dashboard and verify its links and status sections.
-5. Implement the repository-specific `go-learning-coach` Claude Code skill.
-6. Configure the local vault path without committing it.
+5. Implement the repository-specific `go-learning-coach` and `obsidian-vault-maintainer` Claude Code skills.
+6. Configure the local `GO_LEARNING_VAULT` path without committing it.
 7. Simulate exercise completion, combined next-day review, failed review and retry, Day 7 retention, and Day 30 retention.
 8. Verify that a missed review remains overdue and that no community plugin is needed.
 

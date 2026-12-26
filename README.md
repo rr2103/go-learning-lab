@@ -1,6 +1,16 @@
 # Go Learning Lab
 
-A hands-on, container-first curriculum for learning Go with an emphasis on backend engineering, concurrency, performance, and distributed systems.
+A hands-on, container-first curriculum for learning Go, progressing from programming fundamentals to data structures and algorithms, then backend engineering and system design.
+
+## Learning path
+
+Follow the [Structured Go Learning Roadmap](docs/learning-roadmap.md) in order:
+
+1. **Go fundamentals** — learn programming concepts and Go from the beginning; finish with a tested CLI project.
+2. **Data structures and algorithms** — learn complexity, implement core structures and algorithms, and practise explaining correctness and trade-offs.
+3. **Backend and system design with Go** — build HTTP services, work with concurrency and databases, then progress to reliability, performance, and distributed systems.
+
+The roadmap includes lesson objectives, exercises, exit criteria, engineering rules, and links to official Go documentation and MIT's free 6.006 algorithms course. Do not skip ahead just because a topic looks familiar; meet the exit criteria first.
 
 ## Principles
 
@@ -9,6 +19,7 @@ A hands-on, container-first curriculum for learning Go with an emphasis on backe
 - Write tests as you learn, not after the implementation.
 - Measure before optimizing. Keep benchmark and profiling results with the code.
 - Explain trade-offs in your own words in the learning log.
+- Correctness and understanding matter more than speed.
 
 ## Environment
 
@@ -66,48 +77,26 @@ podman compose exec go-dev make check
 
 To delete database data too, run `podman compose down -v` deliberately.
 
-## Curriculum
-
-| Stage | Topics | Deliverable |
-|---|---|---|
-| 0. Environment | Containers, toolchain, modules, Git, editor | Reproducible workspace |
-| 1. Fundamentals | Types, control flow, functions, slices, maps, structs | CLI task tracker |
-| 2. Go design | Methods, pointers, interfaces, errors, packages, generics | Small reusable library |
-| 3. Testing | Unit tests, table tests, coverage, fuzzing | Tested package |
-| 4. Concurrency | Goroutines, channels, sync primitives, context, race detector | Worker pool |
-| 5. HTTP | net/http, handlers, middleware, JSON, graceful shutdown | REST API |
-| 6. Persistence | SQL, PostgreSQL, transactions, migrations, pooling | Persistent service |
-| 7. Caching | Redis, TTL, invalidation, consistency | Cache-backed endpoint |
-| 8. Performance | Benchmarks, pprof, allocations, load testing | Performance report |
-| 9. Distributed systems | Queues, retries, idempotency, rate limits, resilience | Job processing service |
-
-There are no fixed deadlines. Move on when you can explain the concepts and complete the exercises without copying a solution.
-
-## Recommended learning loop
-
-1. Read a small section of the official documentation.
-2. Attempt the exercise before looking at examples.
-3. Add tests for normal cases, boundaries, and failures.
-4. Run `gofmt`, `go vet`, and `go test -race ./...`.
-5. Record what you learned, what surprised you, and what remains unclear in [the learning log](docs/learning-log.md).
-
 ## First exercise
 
-Start with [Exercise 01: Hello Go](exercises/01-hello/README.md). Then continue through the exercises in order.
+Start with [Exercise 01: Hello Go](exercises/01-hello/README.md), then follow the roadmap sequentially.
 
-## Projects
+## Projects and progress
 
-See [projects/README.md](projects/README.md) for the longer build sequence.
+- [Longer project sequence](projects/README.md)
+- [Learning log](docs/learning-log.md)
+- [Structured Go Learning Roadmap](docs/learning-roadmap.md)
+- [Obsidian learning and progress tracking plan](docs/obsidian-learning-system.md)
+- [Set up the local Obsidian vault](docs/obsidian-vault-setup.md)
+- [Go learning coach skill](.claude/skills/go-learning-coach/SKILL.md)
+- [Obsidian vault maintainer skill](.claude/skills/obsidian-vault-maintainer/SKILL.md)
 
 ## References
 
+The roadmap contains the curated reading list. The primary starting points are:
+
+- [Go Learn](https://go.dev/learn/)
+- [Go tutorials](https://go.dev/doc/tutorial/)
 - [A Tour of Go](https://go.dev/tour/)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Go by Example](https://gobyexample.com/)
-- [Go standard library](https://pkg.go.dev/std)
-- [Go blog](https://go.dev/blog/)
-- [The Go specification](https://go.dev/ref/spec)
-
-## Progress
-
-Track completed stages and session notes in [docs/learning-log.md](docs/learning-log.md).
+- [Go specification](https://go.dev/ref/spec)
+- [MIT 6.006: Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/)

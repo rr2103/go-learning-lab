@@ -1,0 +1,24 @@
+{
+  "name": "Go Learning Lab",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "go-dev",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go"
+      ],
+      "settings": {
+        "go.useLanguageServer": true
+      }
+    }
+  },
+  "forwardPorts": [
+    8080,
+    5432,
+    6379,
+    2345
+  ],
+  "postCreateCommand": "go version && go env GOOS GOARCH"
+}

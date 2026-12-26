@@ -41,14 +41,21 @@ Go, gopls, Delve, and build tools are installed in the container. Source code is
 
 ### Useful commands
 
+Run Go commands through the development container from the macOS terminal:
+
 ```bash
-make up       # Build and start all services
-make shell    # Enter Go development container
-make test     # Run all Go tests
-make fmt      # Format Go source
-make vet      # Run go vet
-make check    # Format, vet, and test
-make down     # Stop containers; keep database volumes
+podman compose up -d --build
+podman compose exec go-dev bash
+podman compose exec go-dev go test ./...
+podman compose exec go-dev go vet ./...
+podman compose exec go-dev gofmt -w .
+podman compose down
+```
+
+The optional Makefile targets are intended to run **inside** the dev container:
+
+```bash
+podman compose exec go-dev make check
 ```
 
 To delete database data too, run `podman compose down -v` deliberately.

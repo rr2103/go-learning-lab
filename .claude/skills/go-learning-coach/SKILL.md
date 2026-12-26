@@ -17,17 +17,17 @@ The GitHub repository is the source of truth for curriculum and exercise content
 
 ## Vault access and configuration
 
-The vault is a separate local Obsidian vault named `Go Learning`. Its absolute path is intentionally not committed to this repository.
+The vault is a separate local Obsidian vault named `Go Learning`. Its absolute path is intentionally not committed to this repository. Read it from the `GO_LEARNING_VAULT` environment variable, configured as described in `docs/obsidian-vault-setup.md`.
 
-- At setup, ask the learner for the local vault path if it has not been configured.
-- Store the path in a local-only configuration file or local Claude Code configuration that is excluded from Git. Do not invent a path.
-- Before writing, verify that the configured directory exists and is the intended vault. If it does not exist or access is denied, stop and explain what needs configuring.
+- Require `GO_LEARNING_VAULT` to be set, non-empty, and point to the intended vault root. Never guess a path.
+- Verify the directory exists and is not the repository root or a directory inside the repository before writing.
 - Do not write to any other directory.
 - Do not commit the vault path, private notes, progress records, or local configuration to Git.
 - Use plain Markdown and YAML frontmatter. Do not require Obsidian plugins or an Obsidian API.
+- Follow the file, link, and integrity conventions in `.claude/skills/obsidian-vault-maintainer/SKILL.md`; the maintenance skill owns vault structure and integrity, while this skill owns learning state and assessment.
 - Never claim a file was created or updated unless the write succeeded and you verified the resulting file.
 
-If the local runtime cannot access the vault, continue with teaching only when useful, but clearly state that progress could not be saved. Do not pretend the tracking state was updated.
+If the environment variable is unavailable or the local runtime cannot access the vault, continue with teaching only when useful, but clearly state that progress could not be saved. Do not pretend the tracking state was updated.
 
 ## Mandatory session-start checks
 
@@ -140,7 +140,7 @@ Do not use confidence as a proxy for mastery. Do not mark mastery without eviden
 
 ## Maintain the vault
 
-Use the agreed structure in `docs/obsidian-learning-system.md`:
+Use the agreed structure in `docs/obsidian-learning-system.md` and the safe file conventions in `.claude/skills/obsidian-vault-maintainer/SKILL.md`:
 - `Home.md` dashboard.
 - Planning documents.
 - Stage-organised exercise notes.

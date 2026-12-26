@@ -22,11 +22,13 @@ Designed for an Apple Silicon Mac using Podman and VS Code Dev Containers.
 
 ### Start the lab
 
+After cloning, start the complete environment with the helper script:
+
 ```bash
-git clone https://github.com/rr2103/go-learning-lab.git
-cd go-learning-lab
-podman compose up -d --build
+bash scripts/start.sh
 ```
+
+The script checks Podman, starts the Podman machine if needed, builds the development image, and starts Go, PostgreSQL, and Redis. You can also run `podman compose up -d --build` directly.
 
 Attach VS Code using **Dev Containers: Reopen in Container**, or enter the development container:
 
@@ -39,9 +41,13 @@ go test ./...
 
 Go, gopls, Delve, and build tools are installed in the container. Source code is bind-mounted from the repository. PostgreSQL and Redis are available on the Compose network as `postgres:5432` and `redis:6379`.
 
+### Resource cleanup
+
+Use `bash scripts/cleanup.sh` for normal cleanup; it preserves PostgreSQL and Redis data. Use `bash scripts/cleanup.sh --stop-machine` to also stop the Podman VM. For a deliberate database reset, `bash scripts/cleanup.sh --volumes` requires typing `DELETE` before removing this project's volumes. See [Container resource cleanup](docs/container-cleanup.md) for details.
+
 ### Useful commands
 
-Run Go commands through the development container from the macOS terminal:
+Run Go commands through the development container from the macOS terminal. Lifecycle scripts are documented in [scripts/](scripts/) and the [Claude Code container-lifecycle skill](.claude/skills/container-lifecycle/SKILL.md):
 
 ```bash
 podman compose up -d --build

@@ -86,6 +86,10 @@ Start with [Exercise 01: Hello Go](exercises/01-hello/README.md), then follow th
 - [Longer project sequence](projects/README.md)
 - [Learning log](docs/learning-log.md)
 - [Structured Go Learning Roadmap](docs/learning-roadmap.md)
+- [Obsidian learning and progress tracking plan](docs/obsidian-learning-system.md)
+- [Set up the local Obsidian vault](docs/obsidian-vault-setup.md)
+- [Go learning coach skill](.claude/skills/go-learning-coach/SKILL.md)
+- [Obsidian vault maintainer skill](.claude/skills/obsidian-vault-maintainer/SKILL.md)
 
 ## References
 

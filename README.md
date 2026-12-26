@@ -39,6 +39,10 @@ go test ./...
 
 Go, gopls, Delve, and build tools are installed in the container. Source code is bind-mounted from the repository. PostgreSQL and Redis are available on the Compose network as `postgres:5432` and `redis:6379`.
 
+### Resource cleanup
+
+See [Container resource cleanup](docs/container-cleanup.md) for safe stop/start commands, destructive reset instructions, Podman disk inspection, and VM cleanup. The normal `podman compose down` command preserves database volumes; `podman compose down -v` deletes them.
+
 ### Useful commands
 
 Run Go commands through the development container from the macOS terminal:

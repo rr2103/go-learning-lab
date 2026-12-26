@@ -1,21 +1,15 @@
-.PHONY: up down shell test fmt vet check
+# Run these targets inside the development container:
+# podman compose exec go-dev make check
 
-up:
-	podman compose up -d --build
-
-down:
-	podman compose down
-
-shell:
-	podman compose exec go-dev bash
+.PHONY: test fmt vet check
 
 test:
-	podman compose exec go-dev go test ./...
+	go test ./...
 
 fmt:
-	podman compose exec go-dev gofmt -w .
+	gofmt -w .
 
 vet:
-	podman compose exec go-dev go vet ./...
+	go vet ./...
 
 check: fmt vet test
